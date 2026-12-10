@@ -1,0 +1,46 @@
+# BANKING RISK PROJECT – DATA QUALITY ISSUE LOG
+
+## Purpose
+This log records the intentional data-quality issues introduced into the synthetic banking datasets during Python data generation. These issues must be reviewed and corrected during the Excel cleaning phase.
+
+## 1. Customer_Details
+
+| No. | Affected column(s) | Issue introduced | Why it can cause incorrect reporting |
+|---|---|---|---|
+| 1 | Customer_ID | Duplicate ID: CUST0001 | Can cause the same customer to be counted more than once and inflate customer totals. |
+| 2 | Employment_Type, Monthly_Income, City | Missing values | Can result in incomplete customer segmentation, income analysis and city-level reporting. |
+| 3 | City, Employment_Type | Inconsistent labels | The same category may be counted separately, causing inaccurate grouping and summaries. |
+| 4 | Age, Monthly_Income | Invalid age of 150 and negative income of -5000 | Can distort age-group and income calculations, averages and customer segmentation. |
+
+## 2. Loan_Applications
+
+| No. | Affected column(s) | Issue introduced | Why it can cause incorrect reporting |
+|---|---|---|---|
+| 5 | Interest_Rate, Loan_Type | Missing values | Can cause incomplete interest-rate analysis and incorrect loan-category summaries. |
+| 6 | Loan_Amount | Negative loan amount | Can reduce calculated portfolio totals and distort average loan amounts. |
+| 7 | Loan_Status | Inconsistent status labels | Can split approved, rejected or pending applications into separate categories and produce inaccurate counts. |
+
+## 3. Repayment_History
+
+| No. | Affected column(s) | Issue introduced | Why it can cause incorrect reporting |
+|---|---|---|---|
+| 8 | Due_Date | Inconsistent date formats | Can prevent correct date recognition, sorting and monthly repayment analysis. |
+| 9 | Payment_Status | Inconsistent status labels | Can cause paid, pending, overdue or partially paid repayments to be grouped incorrectly. |
+| 10 | Amount_Paid | Negative amount paid | Can distort total repayments received and outstanding balance calculations. |
+
+## Important Notes
+
+- All records are synthetic and fictional.
+- These issues were intentionally introduced for data-cleaning practice.
+- The original raw workbook must be preserved as evidence.
+- The issues must be inspected and corrected or appropriately documented in the final cleaned workbook.
+- No real customer or confidential banking information is used.
+- Exact Excel row numbers are not listed here; the affected worksheets and columns are identified above.
+
+## Additional Data-Generation Limitation
+
+Repayment records were generated for the first 600 loan applications without checking their Loan_Status. Therefore, repayment records may exist for loans marked Rejected or Pending.
+
+**Potential reporting impact:** This may inflate repayment counts or create misleading repayment and outstanding-balance analysis.
+
+**Validation action:** During Excel cleaning, check the relationship between Loan_Status and Repayment_History. Document any records requiring correction or exclusion rather than assuming every loan is approved.
