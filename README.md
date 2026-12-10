@@ -132,3 +132,11 @@ Banking-Financial-Risk-Analytics/
 ## 11. Conclusion
 
 This project demonstrates an end-to-end financial analytics workflow using Generative AI, Python, Excel, Power BI and GitHub. It provides an organised view of loan portfolio performance, repayment behaviour and financial risk indicators to support data-driven management review.
+## GitHub Repository Workflow
+
+The project is maintained using Git and GitHub for version control.
+
+- The `main` branch contains the completed project files.
+- The `documentation` branch is used for documentation updates.
+- Project changes are tracked through meaningful Git commits.
+- Documentation updates are submitted through a Pull Request and merged into the main branch.
