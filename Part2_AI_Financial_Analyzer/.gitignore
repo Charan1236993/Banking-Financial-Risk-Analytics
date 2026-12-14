@@ -1,0 +1,20 @@
+
+# Ignore Python virtual environment
+venv/
+
+# Ignore Python cache folders
+__pycache__/
+
+# Ignore compiled Python files
+*.pyc
+*.pyo
+
+# Ignore pytest cache
+.pytest_cache/
+
+# Ignore environment variables and secrets
+.env
+
+# Ignore older generated Word report drafts
+Banking_Financial_Management_Report.docx
+Banking_Financial_Management_Report_AI.docx
